@@ -24,7 +24,7 @@ small,.tag,.year,.path{font:14px/1.6 var(--mono);color:var(--sub)}.path{color:va
 header{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;padding:70px 0}
 .panel{border:1px solid var(--line);background:var(--plate);border-radius:18px;padding:clamp(18px,3vw,32px)}
 .panel svg{display:block;width:100%;color:var(--sub);margin:8px 0 24px}
-.panel p{font-size:16px;margin-top:6px}.panel b{font-size:18px}.panel .name{color:var(--sub)}
+
 .flex{padding:50px 0 8px}.button,button{font:600 14px/1.5 system-ui,sans-serif;cursor:pointer;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:10px 15px;background:transparent;color:var(--ink)}
 .button{background:var(--sub);color:var(--base)}.button:hover{color:var(--base);filter:brightness(.9)}button:hover{border-color:var(--sub)}
 article,.method{display:grid;grid-template-columns:1fr 3fr;gap:5%;padding:44px 0}
@@ -34,26 +34,80 @@ article h3{margin-bottom:15px}.identifier{display:inline-block;font:14px var(--m
 @keyframes flow{to{stroke-dashoffset:-36}}.flow{animation:flow 3s linear infinite}
 @media(prefers-reduced-motion:reduce){.flow{animation:none}}
 @media(max-width:750px){header,article,.method{grid-template-columns:1fr;gap:20px;padding:36px 0}.panel svg{max-height:138px}nav,footer{font-size:13px;gap:12px}.brand img{width:34px}.brand{gap:7px}.flex{padding:32px 0 0}.year{display:inline-block;margin:0 12px 0 0;font-size:18px}.links{gap:18px}.path{font-size:12px}.desktop{display:none}}
-</style></head>
+</style>
+<link rel="stylesheet" href="preview.css">
+<script src="preview.js" defer></script></head>
 <body>
 <nav aria-label="Portfolio"><a class="brand" href="../"><img width="44" alt="" src="../hd.svg"> Hemanth Devarenti</a><a href="../">← Portfolio</a></nav>
 <main>
-<header><div>
+<header>
+<div class="intro">
 <small>$ cd ~/research/career-compass</small>
 <h1>Career <span>Compass</span></h1>
-<p>A student gets a job recommendation. What comes next? We studied how to match students with roles, then explored how to help them prepare for interviews or choose a postgraduate course.</p>
+<p>Preetish Majumdar and I built Career Compass to help students prepare for interviews. Try a reasoning question from our Android app, review the answer and explore a 30-minute coding plan.</p>
+<div class="links">
+<a href="#preview" id="try" class="button">Try a question ↗</a>
+<a href="#pubs">Read both papers ↓</a>
 </div>
-<div class="panel">
-<div class="path">research / 2024–2025</div>
-<svg viewBox="0 0 400 172" role="img" aria-label="The 2024 job matching study leads to the 2025 research on interviews, résumés and further study.">
-<g stroke="currentColor" stroke-width="2" fill="none"><path d="M15 85H200Q220 85 220 65V39Q220 22 239 22H259 M200 85H259 M200 85Q220 85 220 105V131Q220 148 239 148H259" opacity=".28"/><path class="flow" stroke-dasharray="5 7" d="M15 85H200Q220 85 220 65V39Q220 22 239 22H259 M200 85H259 M200 85Q220 85 220 105V131Q220 148 239 148H259"/></g>
-<g fill="currentColor"><circle cx="15" cy="85" r="6"/><circle cx="200" cy="85" r="5"/><circle cx="259" cy="22" r="5"/><circle cx="259" cy="85" r="5"/><circle cx="259" cy="148" r="5"/></g>
-<g fill="var(--ink)" font-family="Consolas,monospace" font-size="18"><text x="12" y="65">Job matching</text><text x="276" y="28">Interviews</text><text x="276" y="91">Résumés</text><text x="276" y="154">Study plans</text></g>
+</div>
+<div class="exhibit">
+<div class="demo" id="preview" aria-label="Interactive Career Compass preview">
+<div class="demo-controls"><span>Illustrated demo</span><button type="button" id="play" hidden>▶ Play tour</button></div>
+<div class="device">
+<div class="screen">
+<div class="landscape" aria-hidden="true"><span>9:41</span><i></i><span class="signal">◢ ▰</span></div>
+<div class="scenes">
+<form class="scene" id="quiz">
+<div class="kicker">01 / Reasoning</div>
+<h2 id="question" tabindex="-1">What comes next?</h2>
+<p class="sequence" id="sequence">2, 5, 10, 17, ?</p>
+<fieldset aria-labelledby="question sequence">
+<label><input type="radio" name="answer" value="26" required>26</label>
+<label><input type="radio" name="answer" value="30">30</label>
+<label><input type="radio" name="answer" value="24">24</label>
+<label><input type="radio" name="answer" value="25">25</label>
+</fieldset>
+<button class="forward" id="check" type="submit" disabled>Check answer</button>
+</form>
+<div class="scene" id="review" hidden>
+<div class="kicker">02 / Review</div>
+<h2 tabindex="-1" id="result">The answer is 26.</h2>
+<div class="pattern" aria-hidden="true">
+<svg viewBox="0 0 260 88">
+<path d="M13 52Q42 6 71 52Q101 6 130 52Q159 6 188 52Q217 6 246 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" pathLength="1"/>
+<g text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#cbb7ff">
+<text x="42" y="19">+3</text><text x="101" y="19">+5</text><text x="159" y="19">+7</text><text x="217" y="19">+9</text>
+</g>
+<g text-anchor="middle" font-family="Consolas, monospace" font-size="20" fill="#fff">
+<text x="13" y="78">2</text><text x="71" y="78">5</text><text x="130" y="78">10</text><text x="188" y="78">17</text><text x="246" y="78" fill="#87efc8">26</text>
+</g>
 </svg>
-<b>Research team</b>
-<p>Babu S, Preetish Majumdar and <span class="name">Devarenti Hemanth</span></p>
+</div>
+<p id="feedback"></p>
+<p>Each jump grows by two. Add 3, 5, 7, then 9. The last step gives 17 + 9 = 26.</p>
+<button type="button" id="plan-link" class="forward">See coding plan →</button>
+</div>
+<div class="scene" id="plan" hidden>
+<div class="kicker">03 / Interview planner</div>
+<h2 tabindex="-1">Coding practice</h2>
+<p>Find the first repeated item in a list.</p>
+<div class="duration" aria-hidden="true"><i></i><i></i><i></i></div>
+<ol><li><b>05m</b> List examples</li><li><b>15m</b> Code and test</li><li><b>10m</b> Explain trade-offs</li></ol>
+<p class="total">30 minutes total</p>
+<button type="button" id="retry" class="forward">Try again ↻</button>
+</div>
+</div>
+</div>
+</div>
+<noscript><p>Enable JavaScript for the quiz. The sequence adds 3, 5, 7 and 9, so the next number is 26.</p></noscript>
+</div>
+</div>
+</header>
+<div class="byline">
+<div><small>Research team</small>
+<p>Babu S, Preetish Majumdar and <strong>Devarenti Hemanth</strong></p></div>
 <p>SRM Institute of Science and Technology</p>
-</div></header>
+</div>
 <section aria-labelledby="pubs">
 <div class="flex"><h2 id="pubs">Publications</h2><a class="button" href="papers.bib" download="Career-Compass.bib">BibTeX for both papers ↓</a></div>
 <article id="icofe">
@@ -73,7 +127,11 @@ article h3{margin-bottom:15px}.identifier{display:inline-block;font:14px var(--m
 <div class="links"><a href="https://ijsret.com/2025/07/26/career-compass-ai-driven-placement-prediction-and-personalized-career-development/">Journal record ↗</a><a href="https://ijsret.com/wp-content/uploads/IJSRET_V11_issue5_Icamc_131.pdf">Read PDF ↗</a><button type="button" hidden>Copy citation</button></div>
 </div></article>
 </section>
-<section class="method"><div class="path">$ cat prototype.md</div><div><h3>What we built</h3><p>Preetish Majumdar and I developed an Android prototype with practice quizzes and company profiles. A separate Flask service accepts 14 inputs, including project experience and internships, for a placement experiment.</p>
+<section class="method"><div class="panel"><svg viewBox="0 0 400 172" role="img" aria-label="The 2024 job matching study leads to the 2025 research on interviews, résumés and further study.">
+<g stroke="currentColor" stroke-width="2" fill="none"><path d="M15 85H200Q220 85 220 65V39Q220 22 239 22H259 M200 85H259 M200 85Q220 85 220 105V131Q220 148 239 148H259" opacity=".28"/><path class="flow" stroke-dasharray="5 7" d="M15 85H200Q220 85 220 65V39Q220 22 239 22H259 M200 85H259 M200 85Q220 85 220 105V131Q220 148 239 148H259"/></g>
+<g fill="currentColor"><circle cx="15" cy="85" r="6"/><circle cx="200" cy="85" r="5"/><circle cx="259" cy="22" r="5"/><circle cx="259" cy="85" r="5"/><circle cx="259" cy="148" r="5"/></g>
+<g fill="var(--ink)" font-family="Consolas,monospace" font-size="18"><text x="12" y="65">Job matching</text><text x="276" y="28">Interviews</text><text x="276" y="91">Résumés</text><text x="276" y="154">Study plans</text></g>
+</svg></div><div><span class="path">$ cat prototype.md</span><h3>What we built</h3><p>The Android prototype pairs timed quizzes with company profiles. The interactive example above illustrates one quiz question and a sample coding plan. A separate Flask service accepts 14 inputs, including project experience and internships, for a placement experiment.</p>
 <p>The 2025 paper describes a later version with mock interviews and university shortlists. The earlier Android prototype focuses on practice. Its placement estimates cannot guarantee a job.</p></div></section>
 </main>
 <footer><a href="../">← Back to portfolio</a><a href="https://github.com/Hemanth632">GitHub ↗</a></footer>
